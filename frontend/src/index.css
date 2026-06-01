@@ -1,0 +1,46 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 页面通用容器 */
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* 协议标签颜色 */
+.protocol-tag-tcp { background: #1677ff; color: #fff; }
+.protocol-tag-udp { background: #722ed1; color: #fff; }
+.protocol-tag-http { background: #52c41a; color: #fff; }
+.protocol-tag-dns { background: #fa8c16; color: #fff; }
+.protocol-tag-dhcp { background: #13c2c2; color: #fff; }
+.protocol-tag-arp { background: #eb2f96; color: #fff; }
+.protocol-tag-icmp { background: #f5222d; color: #fff; }
+
+/* 时序图容器 */
+.sequence-diagram-container {
+  overflow: auto;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* 动画页面 */
+.animation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}

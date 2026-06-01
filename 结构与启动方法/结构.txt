@@ -1,0 +1,151 @@
+================================================================================
+        网络协议可视化学习与抓包分析平台 — 完整项目结构
+================================================================================
+
+network-training-protocol-viz/
+│
+├── README.md                              # 项目说明文档（入口）
+├── LICENSE                                # MIT 开源协议
+├── 网络通信基础实训任务书.md                # 实训任务书原文
+│
+├── 结构与启动方法/                          # 【本文件夹】
+│   ├── 结构.txt                            #   项目结构说明（当前文件）
+│   └── 启动方法.md                          #   详细启动步骤（新电脑从零开始）
+│
+├── docs/                                  # 项目文档
+│   ├── PRD.md                             #   需求文档
+│   ├── API.md                             #   接口文档
+│   ├── DATABASE.md                        #   数据库设计文档
+│   ├── DESIGN.md                          #   系统设计文档
+│   └── TEST_REPORT.md                     #   测试报告
+│
+├── backend/                               # 后端项目（Python FastAPI）
+│   ├── requirements.txt                   #   Python 依赖清单
+│   ├── main.py                            #   FastAPI 应用入口
+│   ├── config.py                          #   应用配置（路径、文件限制等）
+│   ├── database.py                        #   数据库连接与会话管理
+│   ├── models.py                          #   SQLAlchemy 数据库模型（3 张表）
+│   ├── schemas.py                         #   Pydantic 请求/响应校验模型
+│   ├── test_parser.py                     #   解析器单元测试脚本
+│   ├── generate_samples.py                #   测试抓包文件生成脚本
+│   │
+│   ├── routers/                           #   API 路由层
+│   │   ├── __init__.py
+│   │   ├── files.py                       #     文件上传、列表、删除
+│   │   ├── packets.py                     #     数据包分页查询、详情、异常
+│   │   ├── sessions.py                    #     会话列表、详情、时序图数据
+│   │   └── analysis.py                    #     协议分析报告生成
+│   │
+│   ├── services/                          #   核心业务逻辑层
+│   │   ├── __init__.py
+│   │   ├── pcap_parser.py                 #     抓包文件解析引擎（纯手动二进制解析）
+│   │   ├── session_builder.py             #     会话识别与分组（5元组）
+│   │   ├── protocol_analyzer.py           #     协议分析（握手/挥手/查询识别）
+│   │   └── anomaly_detector.py            #     异常检测（重传/RST/不可达）
+│   │
+│   └── uploads/                           #   上传文件存储目录（自动创建）
+│
+├── frontend/                              # 前端项目（React + TypeScript）
+│   ├── package.json                       #   npm 依赖声明
+│   ├── package-lock.json                  #   npm 依赖锁定文件
+│   ├── vite.config.ts                     #   Vite 构建配置（含 API 代理）
+│   ├── tsconfig.json                      #   TypeScript 编译配置
+│   ├── index.html                         #   HTML 入口
+│   │
+│   ├── public/                            #   静态资源
+│   │   └── vite.svg                       #     网站图标
+│   │
+│   ├── dist/                              #   前端构建产物（npm run build 后生成）
+│   │
+│   └── src/                               #   源代码
+│       ├── main.tsx                       #     React 入口（路由、Ant Design 配置）
+│       ├── App.tsx                        #     主布局 + 路由定义
+│       ├── index.css                      #     全局样式
+│       ├── vite-env.d.ts                  #     Vite 类型声明
+│       │
+│       ├── api/                           #     API 请求层
+│       │   └── index.ts                   #       axios 封装 + 所有接口函数 + 类型定义
+│       │
+│       ├── pages/                         #     页面组件
+│       │   ├── HomePage.tsx               #       首页：文件上传 + 文件列表
+│       │   ├── PacketListPage.tsx         #       数据包列表：表格 + 过滤器 + 分页
+│       │   ├── SessionPage.tsx            #       通信时序图 + 会话列表
+│       │   ├── AnalysisReport.tsx         #       协议分析报告
+│       │   └── HandshakeAnimation.tsx     #       TCP 握手/挥手 SVG 动画
+│       │
+│       ├── components/                    #     可复用组件
+│       │   ├── SequenceDiagram.tsx        #       时序图 SVG 渲染组件
+│       │   └── PacketDetailDrawer.tsx     #       数据包详情抽屉面板
+│       │
+│       ├── hooks/                         #     自定义 Hook（预留）
+│       └── utils/                         #     工具常量
+│           └── constants.ts               #       协议颜色映射、类型定义
+│
+├── test/                                  # 测试目录
+│   ├── test_parser.py                     #   解析器测试入口（调用 backend 测试）
+│   │
+│   └── 示例抓包文件/                       #   测试用 pcap 示例文件（8 个）
+│       ├── 01-HTTP网页访问完整流程.pcap      #     DNS + TCP握手 + HTTP请求 + TCP挥手
+│       ├── 02-DHCP地址获取DORA流程.pcap      #     Discover → Offer → Request → ACK
+│       ├── 03-ARP地址解析.pcap              #     ARP Request + Reply
+│       ├── 04-ICMP-Ping连通性测试.pcap       #     Echo Request + Echo Reply
+│       ├── 05-TCP异常-重传与RST.pcap         #     TCP 重传 + RST 异常关闭
+│       ├── 06-多协议混合-ARP+DNS+TCP+HTTP+ICMP.pcap  #  全面混合场景
+│       ├── 07-HTTP-POST与302重定向.pcap      #     HTTP POST + 302 重定向
+│       └── 08-UDP通用通信.pcap              #     UDP 非标准端口通信
+│
+├── screenshots/                           # 项目截图（使用前请补充）
+│
+└── deploy/                                # 部署相关
+    └── DEPLOY.md                          #   部署运行说明
+
+
+================================================================================
+                            数据库表结构（SQLite）
+================================================================================
+
+1. uploaded_files     — 上传文件记录（id, filename, file_path, file_size,
+                        packet_count, protocols_found, created_at）
+
+2. sessions           — 通信会话（id, file_id(FK), src_ip, dst_ip, src_port,
+                        dst_port, protocol, app_protocol, packet_ids(JSON),
+                        start_time, end_time, packet_count）
+
+3. packets            — 数据包详情（id, file_id(FK), session_id(FK),
+                        timestamp, src_mac, dst_mac, src_ip, dst_ip,
+                        src_port, dst_port, protocol, length, info,
+                        raw_data(JSON), flags, is_anomaly, anomaly_type）
+
+
+================================================================================
+                            API 接口一览（共 13 个）
+================================================================================
+
+  方法     路径                                          说明
+  ─────────────────────────────────────────────────────────────────────
+  GET     /api/health                                   健康检查
+  POST    /api/upload                                   上传 pcap 文件
+  GET     /api/files                                    文件列表
+  GET     /api/files/{id}                               文件详情
+  DELETE  /api/files/{id}                               删除文件
+  GET     /api/files/{id}/packets                       数据包列表（分页+过滤）
+  GET     /api/files/{id}/packets/{pid}                 数据包详情
+  GET     /api/files/{id}/protocols                     协议统计列表
+  GET     /api/files/{id}/anomalies                     异常包列表
+  GET     /api/files/{id}/sessions                      会话列表
+  GET     /api/files/{id}/sessions/{sid}                会话详情
+  GET     /api/files/{id}/sequence                      时序图数据
+  GET     /api/files/{id}/analysis                      协议分析报告
+
+
+================================================================================
+                            前端路由一览（共 5 个）
+================================================================================
+
+  路径              页面                    参数
+  ────────────────────────────────────────────────────────
+  /                首页（上传+文件列表）     无
+  /packets         数据包列表               ?fileId=文件ID
+  /sessions        通信时序图               ?fileId=文件ID
+  /report          协议分析报告             ?fileId=文件ID
+  /animation       TCP 握手/挥手动画        无
